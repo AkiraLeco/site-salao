@@ -130,6 +130,8 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
 .agenda :is(.dias, .periodos) button:disabled { border-color: transparent; background: none; color: #6b5850; cursor: default; transform: none; }
 .dias button { min-height: 3.5rem; padding: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .dias button:disabled { font-weight: 400; text-decoration: line-through; }
+/* Sem serviço escolhido, os dias só esperam; riscado quer dizer que não cabe ou está fechado. */
+.dias[data-espera="true"] button:disabled { text-decoration: none; }
 .dias small { display: block; font-size: .8125rem; font-weight: 500; }
 .periodos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .periodos button { min-height: 4rem; padding: .6rem .75rem; text-align: left; font-weight: 700; line-height: 1.25; }

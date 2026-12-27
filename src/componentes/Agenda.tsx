@@ -57,7 +57,7 @@ export function Agenda() {
 
       <div>
         <h3 id="rotulo-dia">Dia</h3>
-        <div className="dias" role="group" aria-labelledby="rotulo-dia">
+        <div className="dias" data-espera={!temServico} role="group" aria-labelledby="rotulo-dia">
           {["ter", "qua", "qui", "sex", "sáb"].map((nome) => (
             <span key={nome} aria-hidden="true">
               {nome}
