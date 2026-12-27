@@ -1,0 +1,93 @@
+/* Cores do salão: veludo esmeralda, luz rosada de espelho e cabelo acobreado. */
+:root {
+  --esmeralda: #0f4038;
+  --esmeralda-funda: #0a2925;
+  --po: #ffe1d6;
+  --rosa: #f6b7a4;
+  --mel: #f7bd72;
+  --cobre: #d9672f;
+  --cena:
+    radial-gradient(62% 34% at 96% 16%, #d98a72 0, #d98a7200 100%),
+    radial-gradient(80% 40% at 0 62%, #1d7060 0, #1d706000 100%),
+    linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%);
+  --titulo: "Elsie", Georgia, serif;
+  --corpo: "Figtree Variable", system-ui, sans-serif;
+  --lado: clamp(1rem, 4vw, 3rem);
+  --linha-servico: 4rem;
+  --regua: calc(var(--linha-servico) * 7);
+  --rapido: .16s ease-out;
+  --suave: .34s cubic-bezier(.2, .7, .3, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--esmeralda-funda); color: #fff; font: 400 1rem/1.45 var(--corpo); }
+h1, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mel); outline-offset: 2px; }
+
+.aviso { padding: .5rem var(--lado); background: var(--po); color: var(--esmeralda-funda); font-size: .875rem; text-align: center; }
+
+/* Abertura */
+.abertura { position: relative; min-height: calc(100dvh - 2.3rem); overflow: hidden; padding: 1.1rem var(--lado) 7rem; background: var(--cena); }
+.abertura-texto { display: grid; gap: .5rem; padding-right: 5.5rem; }
+.marca { font: 900 1.4rem/1 var(--titulo); color: var(--mel); }
+.marca span { margin-left: .35rem; font: 400 .9375rem/1 var(--corpo); color: var(--po); }
+h1 { margin-top: .35rem; font: 900 clamp(2.5rem, 11.5vw, 5.5rem)/.98 var(--titulo); color: var(--po); text-wrap: balance; }
+.abertura-texto > p:last-child { max-width: 26ch; }
+
+/* Serviços */
+.escolha { display: grid; grid-template-columns: minmax(0, 1fr) 6rem; margin-top: 1.1rem; }
+.servicos li { height: var(--linha-servico); border-top: 1px solid rgb(255 225 214 / .22); }
+.servicos li:last-child { border-bottom: 1px solid rgb(255 225 214 / .22); }
+.servicos button { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: none; text-align: left; line-height: 1.2; }
+.servicos small { display: block; font-size: .875rem; font-weight: 400; color: #e4cfc7; }
+.nome { font-size: 1.125rem; font-weight: 650; }
+.valor { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.marca-servico { width: 1.75rem; height: 1.75rem; border: 2px solid var(--rosa); border-radius: 50%; transition: background-color var(--rapido), transform var(--rapido); }
+.marca-servico svg { display: block; fill: none; stroke: var(--esmeralda-funda); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity var(--rapido); }
+button[aria-pressed="true"] .marca-servico { border-color: var(--mel); background: var(--mel); }
+button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
+.servicos button:active .marca-servico { transform: scale(.88); }
+
+/* Régua e mecha: a mecha desce do alto da tela */
+.regua { position: relative; height: var(--regua); }
+.regua ol { position: relative; z-index: 1; display: grid; grid-template-rows: repeat(6, 1fr); height: 100%; }
+.regua li { position: relative; align-self: end; transform: translateY(50%); padding-left: .95rem; font-size: .875rem; line-height: 1; color: #e4cfc7; }
+.regua li::before { content: ""; position: absolute; top: 50%; left: .4rem; width: .35rem; height: 1px; background: currentColor; }
+.regua li[data-passou="true"] { color: var(--mel); font-weight: 700; }
+.janela { position: absolute; right: -.6rem; bottom: -.5rem; width: 4.5rem; height: calc(var(--regua) + 26rem); pointer-events: none; }
+.mecha { position: absolute; inset: 0; transition: transform var(--suave); }
+.mecha svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgb(4 20 18 / .45)); }
+.fios path { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tom-0 { stroke: #8a3a1c; } .tom-1 { stroke: #c45a28; } .tom-2 { stroke: #a4481f; } .tom-3 { stroke: #e58743; } .tom-4 { stroke: #d06a30; }
+.cereja-0 { stroke: #5c0f20; } .cereja-1 { stroke: #9c1c35; } .cereja-2 { stroke: #7a1529; } .cereja-3 { stroke: #cf3c4f; } .cereja-4 { stroke: #b1283f; }
+.fios-claros path { stroke: #ffdf9e; stroke-width: 2.2; }
+.fios-cor, .fios-claros { opacity: 0; transition: opacity var(--suave); }
+[data-visivel="true"] { opacity: 1; }
+
+/* Resumo sempre à mão */
+.resumo { position: fixed; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem var(--lado) max(.75rem, env(safe-area-inset-bottom)); background: var(--po); color: var(--esmeralda-funda); }
+.resumo p { line-height: 1.2; }
+.resumo strong { display: block; font-size: 1.5rem; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.resumo span { font-variant-numeric: tabular-nums; }
+.resumo button { flex: none; min-height: 52px; padding: 0 1.35rem; border: 0; border-radius: .6rem; background: var(--esmeralda); color: #fff; font-weight: 650; transition: transform var(--rapido), opacity var(--rapido); }
+.resumo button:active { transform: scale(.97); }
+.resumo button:disabled { opacity: .45; cursor: default; }
+
+@media (min-width: 860px) {
+  .abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); gap: 4rem; align-items: center; padding: 2rem max(var(--lado), calc((100% - 1160px) / 2)) 2rem; }
+  .abertura-texto { gap: 1rem; padding: 0; }
+  .marca { font-size: 1.9rem; }
+  .abertura-texto > p:last-child { font-size: 1.1875rem; }
+  .escolha { grid-template-columns: minmax(0, 1fr) 9.5rem; margin: 0; }
+  .janela { right: 0; width: 7rem; height: calc(var(--regua) + 20rem); }
+  .regua li { padding-left: 1.4rem; }
+  .regua li::before { left: .8rem; }
+  .resumo { position: static; grid-column: 1 / -1; margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
