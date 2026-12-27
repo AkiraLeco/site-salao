@@ -56,6 +56,11 @@ h1 { font-size: clamp(2.5rem, 11.5vw, 5.25rem); line-height: .98; color: var(--p
 .botao { min-height: 52px; padding: 0 1.35rem; border: 0; border-radius: .6rem; background: var(--mel); color: var(--esmeralda-funda); font-weight: 700; transition: transform var(--rapido); }
 .botao:active { transform: scale(.98); }
 
+/* No celular o título passa perto da luz: aqui ela fica menor e mais escura, para dar leitura. */
+@media (max-width: 859px) {
+  .abertura { background: radial-gradient(34% 24% at 108% 44%, #b0604a 0, #b0604a00 100%), radial-gradient(70% 40% at 0 62%, #1d7060 0, #1d706000 100%), linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%); }
+}
+
 /* História: a trança junta os três cabelos */
 .historia { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: 1.1rem; padding: 0 var(--lado); overflow: hidden; background: var(--po); color: var(--esmeralda-funda); }
 .tranca { position: relative; margin-bottom: 1.5rem; }
@@ -112,7 +117,7 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
 .resumo button:disabled { opacity: .45; cursor: default; }
 
 @media (min-width: 860px) {
-  :root { --cena: radial-gradient(24% 46% at 100% 8%, #c9785f 0, #c9785f00 100%), radial-gradient(60% 60% at 0 62%, #1d7060 0, #1d706000 100%), linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%); --borda: max(var(--lado), calc((100% - 1160px) / 2)); }
+  :root { --cena: radial-gradient(22% 42% at 104% 12%, #a85c47 0, #c9785f00 100%), radial-gradient(60% 60% at 0 62%, #1d7060 0, #1d706000 100%), linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%); --borda: max(var(--lado), calc((100% - 1160px) / 2)); }
   .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); grid-template-rows: auto 1fr; column-gap: 4rem; align-items: center; padding: 1.25rem var(--borda) 3rem; }
   .topo { grid-column: 1 / -1; }
   .marca { font-size: 1.9rem; }
