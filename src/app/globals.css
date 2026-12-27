@@ -66,7 +66,7 @@ h1 { font-size: clamp(2.5rem, 11.5vw, 5.25rem); line-height: .98; color: var(--p
 .tranca { position: relative; margin-bottom: 1.5rem; }
 .tranca svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tranca path { fill: none; }
-.historia > div { padding: 2.5rem 0; }
+.historia > div:not(.tranca) { padding: 2.5rem 0; }
 .historia h2 { color: #a63a22; font-size: clamp(2rem, 8.5vw, 3.25rem); }
 .historia p { max-width: 34em; margin-top: 1rem; }
 .historia .assina { font: 900 1.6rem/1 var(--titulo); }
@@ -126,8 +126,8 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
   .moldura { width: 25rem; }
   .legenda { grid-template-columns: minmax(0, 1fr) auto; align-items: center; max-width: 32rem; }
   .historia { grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: 5rem; padding: 0 var(--borda); }
-  .tranca { justify-self: end; width: 9.5rem; }
-  .historia > div { align-self: center; padding: 4rem 0; }
+  .tranca { justify-self: end; width: 9.5rem; margin-bottom: 2rem; }
+  .historia > div:not(.tranca) { align-self: center; padding: 4rem 0; }
   .historia p { font-size: 1.0625rem; }
   .catalogo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); gap: 4rem; align-items: center; padding: 4rem var(--borda); }
   .catalogo-texto { gap: 1rem; padding: 0; }
