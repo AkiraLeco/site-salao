@@ -12,7 +12,7 @@ import { Cabelo } from "./Cabelo";
 
 function Figura({ trabalho, tamanho }: { trabalho: Trabalho; tamanho: string }) {
   if (!trabalho.foto) return <Cabelo desenho={trabalho.desenho} />;
-  return <Image src={trabalho.foto} alt="" width={640} height={640} sizes={tamanho} />;
+  return <Image src={trabalho.foto} alt="" width={640} height={640} sizes={tamanho} loading="eager" />;
 }
 
 export function Espelho() {

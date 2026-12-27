@@ -10,7 +10,7 @@ export const salao = {
   whatsapp: "",
 
   // Deixe vazio ("") no site de verdade.
-  avisoDemonstracao: "Demonstração: salão fictício, ambiente feito com IA. Não recebe agendamentos.",
+  avisoDemonstracao: "Demonstração: salão fictício, fotos feitas com IA. Não recebe agendamentos.",
 
   endereco: ["Rua Exemplo, 120", "Centro, Santo André"],
   mapa: "", // link do Google Maps. Vazio = não mostra o botão.
@@ -87,30 +87,42 @@ export type Trabalho = { id: string; nome: string; conta: string; servicos: stri
 export const trabalhos: Trabalho[] = [
   {
     id: "mechas", nome: "Mechas em cabelo ondulado",
+    foto: "/fotos/mechas.webp",
     conta: "Clareei só onde o sol bateria. A raiz cresce sem marcar.",
     servicos: ["corte", "mechas"],
     desenho: { tipo: "ondas", tons: ["#7a4a24", "#b87a3c", "#f2cf8d", "#d9a35c", "#ffe3ad"], fundo: "#6d2f28", pele: "#d99b78", roupa: "#0f4038", ate: 262 },
   },
   {
     id: "cereja", nome: "Coloração cereja",
+    foto: "/fotos/cereja.webp",
     conta: "Ela queria mudar tudo, menos o comprimento.",
     servicos: ["coloracao", "escova"],
     desenho: { tipo: "liso", tons: ["#4d0d1b", "#8f1a32", "#c93b4d", "#6e1326", "#b02a40"], fundo: "#1d6a5b", pele: "#efc3a6", roupa: "#ffe1d6", ate: 292 },
   },
   {
     id: "cachos", nome: "Cachos definidos",
+    foto: "/fotos/cachos.webp",
     conta: "Corte feito com o cabelo seco, cacho por cacho.",
     servicos: ["corte", "hidratacao"],
     desenho: { tipo: "cachos", tons: ["#2c1710", "#5a3018", "#8a5128", "#43230f", "#74411f"], fundo: "#b9604a", pele: "#a8683f", roupa: "#f7bd72", ate: 250 },
   },
   {
     id: "reto", nome: "Corte reto, na altura do ombro",
+    foto: "/fotos/reto.webp",
     conta: "Seca sozinho e fica no lugar.",
     servicos: ["corte"],
     desenho: { tipo: "liso", tons: ["#3a2217", "#5e3a26", "#7d5237", "#4a2c1d", "#8f6243"], fundo: "#28574f", pele: "#e8b592", roupa: "#d9672f", ate: 208 },
   },
   {
+    id: "ondas", nome: "Escova com ondas largas",
+    foto: "/fotos/ondas.webp",
+    conta: "Para uma formatura. Durou a festa inteira.",
+    servicos: ["hidratacao", "escova"],
+    desenho: { tipo: "ondas", tons: ["#1f1310", "#3a231b", "#573628", "#2b1a14", "#6b4636"], fundo: "#28574f", pele: "#d99b78", roupa: "#ffe1d6", ate: 292 },
+  },
+  {
     id: "crespo", nome: "Volume no crespo",
+    foto: "/fotos/crespo.webp",
     conta: "Hidratação e forma. O volume é todo dela.",
     servicos: ["corte", "hidratacao"],
     desenho: { tipo: "crespo", tons: ["#15100e", "#2c211c", "#43332b", "#1f1714", "#54423a"], fundo: "#d98a72", pele: "#6f4229", roupa: "#ffe1d6", ate: 196 },
