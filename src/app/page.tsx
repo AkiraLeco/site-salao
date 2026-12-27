@@ -1,7 +1,9 @@
+import Image from "next/image";
+import { Agenda } from "@/componentes/Agenda";
 import { Escolha } from "@/componentes/Escolha";
 import { Espelho } from "@/componentes/Espelho";
 import { Tranca } from "@/componentes/Tranca";
-import { profissional, salao } from "@/dados/salao";
+import { duvidas, horarioEscrito, profissional, salao } from "@/dados/salao";
 
 export default function Pagina() {
   return (
@@ -40,6 +42,47 @@ export default function Pagina() {
             <p>{salao.apresentacao}</p>
           </div>
           <Escolha />
+        </section>
+
+        <section className="agenda" id="agenda" aria-labelledby="titulo-agenda">
+          <Agenda />
+        </section>
+
+        <section className="duvidas" aria-labelledby="titulo-duvidas">
+          <h2 id="titulo-duvidas">Antes de marcar</h2>
+          <div>
+            {duvidas.map((d) => (
+              <details key={d.pergunta}>
+                <summary>{d.pergunta}</summary>
+                <p>{d.resposta}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="visita" aria-labelledby="titulo-visita">
+          <Image src={salao.foto} alt="" width={1024} height={1536} sizes="(max-width: 859px) 100vw, 50vw" />
+          <div>
+            <h2 id="titulo-visita">A cadeira fica te esperando</h2>
+            <address>
+              {salao.endereco.map((linha) => (
+                <span key={linha}>{linha}</span>
+              ))}
+            </address>
+            <dl>
+              {horarioEscrito.map(([dia, horas]) => (
+                <div key={dia}>
+                  <dt>{dia}</dt>
+                  <dd>{horas}</dd>
+                </div>
+              ))}
+            </dl>
+            {salao.mapa && (
+              <a className="botao" href={salao.mapa} target="_blank" rel="noopener noreferrer">
+                Abrir no mapa
+              </a>
+            )}
+          </div>
         </section>
       </main>
     </>

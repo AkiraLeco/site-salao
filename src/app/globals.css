@@ -53,7 +53,7 @@ h1 { font-size: clamp(2.5rem, 11.5vw, 5.25rem); line-height: .98; color: var(--p
 .legenda h2 { font: 700 1.1875rem/1.25 var(--corpo); }
 .legenda .feitos { margin-top: .2rem; color: var(--mel); font-weight: 600; }
 @keyframes chegar { from { opacity: 0; transform: translateY(.4rem); } }
-.botao { min-height: 52px; padding: 0 1.35rem; border: 0; border-radius: .6rem; background: var(--mel); color: var(--esmeralda-funda); font-weight: 700; transition: transform var(--rapido); }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; text-decoration: none; padding: 0 1.35rem; border: 0; border-radius: .6rem; background: var(--mel); color: var(--esmeralda-funda); font-weight: 700; transition: transform var(--rapido); }
 .botao:active { transform: scale(.98); }
 
 /* No celular o título passa perto da luz: aqui ela fica menor e mais escura, para dar leitura. */
@@ -116,6 +116,50 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
 .resumo button:active { transform: scale(.97); }
 .resumo button:disabled { opacity: .45; cursor: default; }
 
+/* Agenda: a faixa do resumo se abre nesta parte */
+.agenda { padding: 2.25rem var(--lado) 2.75rem; background: linear-gradient(180deg, var(--po) 0, #ffcfbd 100%); color: var(--esmeralda-funda); }
+.agenda h2 { font-size: clamp(2rem, 8.5vw, 3.25rem); color: #a63a22; outline: none; }
+.pedido { margin-top: .6rem; }
+.pedido a { color: inherit; font-weight: 650; }
+.agenda h3 { margin: 1.5rem 0 .6rem; font: 700 1.0625rem/1.2 var(--corpo); }
+.dias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+.dias span { padding-bottom: .1rem; font-size: .875rem; text-align: center; }
+.agenda :is(.dias, .periodos) button { border: 1.5px solid rgb(10 41 37 / .3); border-radius: .6rem; background: rgb(255 255 255 / .55); transition: background-color var(--rapido), color var(--rapido), transform var(--rapido); }
+.agenda :is(.dias, .periodos) button:active { transform: scale(.96); }
+.agenda :is(.dias, .periodos) button[aria-pressed="true"] { border-color: var(--esmeralda); background: var(--esmeralda); color: #fff; }
+.agenda :is(.dias, .periodos) button:disabled { border-color: transparent; background: none; color: #6b5850; cursor: default; transform: none; }
+.dias button { min-height: 3.5rem; padding: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.dias button:disabled { font-weight: 400; text-decoration: line-through; }
+.dias small { display: block; font-size: .8125rem; font-weight: 500; }
+.periodos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.periodos button { min-height: 4rem; padding: .6rem .75rem; text-align: left; font-weight: 700; line-height: 1.25; }
+.periodos small { display: block; font-size: .875rem; font-weight: 400; }
+.recado { display: grid; align-content: start; gap: .75rem; margin-top: 1.75rem; }
+.recado blockquote { margin: 0; padding: 1rem 1.1rem; border-radius: 1.1rem 1.1rem .2rem 1.1rem; background: var(--esmeralda); color: #fff; }
+.recado .botao { width: 100%; border: 0; background: #a63a22; color: #fff; }
+.recado .nota { font-size: .9375rem; }
+
+/* Dúvidas */
+.duvidas { padding: 2.5rem var(--lado); background: #fff7f3; color: var(--esmeralda-funda); }
+.duvidas details { border-bottom: 1px solid rgb(10 41 37 / .2); }
+.duvidas > div { margin-top: .75rem; }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; font-weight: 650; list-style: none; cursor: pointer; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: ""; flex: none; width: .6rem; height: .6rem; margin-right: .3rem; border: solid #a63a22; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform var(--rapido); }
+.duvidas details[open] summary::after { transform: rotate(225deg); }
+.duvidas details p { max-width: 38em; padding-bottom: 1.1rem; }
+
+/* Visita: a foto do salão, com o texto na parede lisa */
+.visita { position: relative; display: grid; overflow: hidden; background: #071f1b; }
+.visita > * { grid-area: 1 / 1; }
+.visita img { display: block; width: 100%; height: 100%; min-height: 40rem; object-fit: cover; object-position: 100% 50%; }
+.visita > div { position: relative; padding: 2.5rem var(--lado); }
+.visita h2 { max-width: 6.2em; font-size: clamp(2.2rem, 10vw, 4.25rem); color: var(--po); }
+.visita address { display: grid; margin-top: 1.25rem; font-style: normal; font-size: 1.125rem; font-weight: 600; }
+.visita dl { display: grid; gap: .6rem; margin: 1.5rem 0; }
+.visita dt { color: var(--mel); font-weight: 650; }
+.visita dd { margin: 0; }
+
 @media (min-width: 860px) {
   :root { --cena: radial-gradient(22% 42% at 104% 12%, #a85c47 0, #c9785f00 100%), radial-gradient(60% 60% at 0 62%, #1d7060 0, #1d706000 100%), linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%); --borda: max(var(--lado), calc((100% - 1160px) / 2)); }
   .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); grid-template-rows: auto 1fr; column-gap: 4rem; align-items: center; padding: 1.25rem var(--borda) 3rem; }
@@ -136,6 +180,15 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
   .janela { right: 0; width: 7rem; height: calc(var(--regua) + 20rem); }
   .regua li { padding-left: 1.4rem; }
   .regua li::before { left: .8rem; }
+  .agenda { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); column-gap: 5rem; padding: 4rem var(--borda); }
+  .agenda-topo { grid-column: 1 / -1; }
+  .recado { margin-top: 3.4rem; }
+  .duvidas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem); gap: 4rem; padding: 4rem var(--borda); }
+  .duvidas h2 { font-size: 3.25rem; }
+  .duvidas > div { margin: 0; }
+  .visita { grid-template-columns: 1fr 1fr; }
+  .visita img { grid-column: 2; height: 40rem; min-height: 0; object-position: 100% 38%; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+  .visita > div { grid-column: 1 / -1; align-self: center; padding: 3rem var(--borda); }
   .resumo { position: static; margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-radius: .75rem; }
 }
 

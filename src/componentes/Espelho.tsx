@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { servicos, trabalhos, type Trabalho } from "@/dados/salao";
 import { emHoras, resumir } from "@/lib/agenda";
+import { irPara } from "@/lib/irPara";
 import { useEscolha } from "@/lib/useEscolha";
 import { Cabelo } from "./Cabelo";
 
@@ -22,8 +23,7 @@ export function Espelho() {
 
   function querer() {
     escolher(trabalho.servicos);
-    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("catalogo")?.scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
+    irPara("catalogo");
   }
 
   return (

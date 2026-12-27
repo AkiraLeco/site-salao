@@ -5,6 +5,7 @@
 import { servicos } from "@/dados/salao";
 import { emHoras, emReais, resumir } from "@/lib/agenda";
 import { useEscolha } from "@/lib/useEscolha";
+import { irPara } from "@/lib/irPara";
 import { Mecha } from "./Mecha";
 
 const HORAS = 6; // tamanho da régua
@@ -70,7 +71,7 @@ export function Escolha() {
             </>
           )}
         </p>
-        <button type="button" disabled={minutos === 0}>
+        <button type="button" disabled={minutos === 0} onClick={() => irPara("agenda")}>
           Escolher o dia
         </button>
       </div>

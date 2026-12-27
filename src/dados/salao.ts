@@ -10,8 +10,39 @@ export const salao = {
   whatsapp: "",
 
   // Deixe vazio ("") no site de verdade.
-  avisoDemonstracao: "Demonstração: salão fictício. Não recebe agendamentos.",
+  avisoDemonstracao: "Demonstração: salão fictício, ambiente feito com IA. Não recebe agendamentos.",
+
+  endereco: ["Rua Exemplo, 120", "Centro, Santo André"],
+  mapa: "", // link do Google Maps. Vazio = não mostra o botão.
+  foto: "/fotos/ambiente.webp",
 };
+
+// Horário de cada dia: 0 é domingo, 6 é sábado. Dia que não está aqui fica fechado.
+export const horario: Record<number, { abre: number; fecha: number }> = {
+  2: { abre: 9, fecha: 18 },
+  3: { abre: 9, fecha: 18 },
+  4: { abre: 9, fecha: 18 },
+  5: { abre: 9, fecha: 18 },
+  6: { abre: 9, fecha: 16 },
+};
+export const horarioEscrito = [
+  ["Terça a sexta", "9 h às 18 h"],
+  ["Sábado", "9 h às 16 h"],
+  ["Domingo e segunda", "fechado"],
+];
+export const feriados = ["01-01", "12-25"]; // mês-dia, fechado todo ano
+
+export const periodos = [
+  { id: "manha", nome: "Manhã", comeca: 9, frase: "de manhã" },
+  { id: "tarde", nome: "Tarde", comeca: 13, frase: "à tarde" },
+];
+
+export const duvidas = [
+  { pergunta: "O preço pode mudar na hora?", resposta: "Nos serviços com \"a partir de\", ele depende do comprimento e da quantidade de cabelo. Eu olho, digo o valor final e só começo depois do seu sim." },
+  { pergunta: "Meu cabelo aguenta química?", resposta: "Faço um teste em uma mecha escondida antes. Se ela não aguentar, eu não faço, e mostro o que dá para fazer no lugar." },
+  { pergunta: "E se eu precisar desmarcar?", resposta: "Me avise até o dia anterior e a gente escolhe outra data, sem custo." },
+  { pergunta: "Como eu pago?", resposta: "Pix, cartão ou dinheiro, no fim do atendimento." },
+];
 
 export type Servico = {
   id: string; // sem espaço e sem acento, nunca repetido
