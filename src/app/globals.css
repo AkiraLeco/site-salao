@@ -163,7 +163,7 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
 .visita dd { margin: 0; }
 
 @media (min-width: 860px) {
-  :root { --cena: radial-gradient(22% 42% at 104% 12%, #a85c47 0, #c9785f00 100%), radial-gradient(60% 60% at 0 62%, #1d7060 0, #1d706000 100%), linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%); --borda: max(var(--lado), calc((100% - 1160px) / 2)); }
+  :root { --cena: radial-gradient(22% 42% at 104% 12%, #a85c47 0, #c9785f00 100%), radial-gradient(60% 60% at 0 62%, #1d7060 0, #1d706000 100%), linear-gradient(168deg, #0c2f2b 0, #12493f 46%, #0a2925 100%); --borda: max(var(--lado), calc((100% - 72.5rem) / 2)); }
   .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); grid-template-rows: auto 1fr; column-gap: 4rem; align-items: center; padding: 1.25rem var(--borda) 3rem; }
   .topo { grid-column: 1 / -1; }
   .marca { font-size: 1.9rem; }
@@ -197,4 +197,15 @@ button[aria-pressed="true"] .marca-servico svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Monitores grandes: tudo cresce junto, para não ficar pequeno no meio da tela. */
+@media (min-width: 1800px) { html { font-size: 118.75%; } }
+@media (min-width: 2400px) { html { font-size: 150%; } }
+
+/* Celulares bem pequenos: as seis fotos cabem em uma linha. */
+@media (max-width: 859px) { .abertura, .espelho { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 350px) {
+  .amostras { gap: .25rem; }
+  .amostras button { width: 2.75rem; height: 2.75rem; }
 }
