@@ -1,23 +1,20 @@
 "use client";
 
-// Primeira tela: escolher os serviços. A mecha cresce com o tempo somado.
+// Catálogo: escolher os serviços. A mecha cresce com o tempo somado.
 
-import { useState } from "react";
 import { servicos } from "@/dados/salao";
 import { emHoras, emReais, resumir } from "@/lib/agenda";
+import { useEscolha } from "@/lib/useEscolha";
 import { Mecha } from "./Mecha";
 
 const HORAS = 6; // tamanho da régua
 
 export function Escolha() {
-  const [ids, setIds] = useState<string[]>([]);
+  const { ids, trocar } = useEscolha();
   const escolhidos = servicos.filter((s) => ids.includes(s.id));
   const { minutos, preco, aPartirDe } = resumir(escolhidos);
   const parte = Math.min(minutos / 60 / HORAS, 1);
   const tem = (efeito: string) => escolhidos.some((s) => s.efeito === efeito);
-
-  const trocar = (id: string) =>
-    setIds((atual) => (atual.includes(id) ? atual.filter((x) => x !== id) : [...atual, id]));
 
   return (
     <div className="escolha">

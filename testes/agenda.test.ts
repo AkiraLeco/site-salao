@@ -20,3 +20,9 @@ test("serviços têm id único, tempo e preço válidos", () => {
   assert.equal(new Set(servicos.map((s) => s.id)).size, servicos.length);
   for (const s of servicos) assert.ok(s.minutos > 0 && s.minutos % 15 === 0 && s.preco > 0);
 });
+
+test("trabalhos do espelho usam serviços que existem", async () => {
+  const { trabalhos } = await import("../src/dados/salao.ts");
+  const ids = new Set(servicos.map((s) => s.id));
+  for (const t of trabalhos) assert.ok(t.servicos.length > 0 && t.servicos.every((id) => ids.has(id)));
+});
