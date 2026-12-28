@@ -67,7 +67,7 @@ export const servicos: Servico[] = [
 // Abertura: quem é a profissional.
 export const profissional = {
   nome: "Dora",
-  titulo: "Um cabelo por vez, sem pressa",
+  titulo: ["Um cabelo por vez,", "sem pressa."], // a segunda parte sai colorida
   apresentacao: "Sou a Dora. Corto, pinto e cuido de cabelo em Santo André, com o preço combinado antes.",
   historia: {
     titulo: "Aprendi com três cabelos diferentes",

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/elsie/900.css";
 import "@fontsource-variable/figtree";
 import "./globals.css";
+import "./estilo.css";
+import "./noite.css";
 import { salao } from "@/dados/salao";
 
 export const metadata: Metadata = {
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export const viewport: Viewport = { themeColor: "#0c2f2b" };
+export const viewport: Viewport = { themeColor: "#0c0f0e" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

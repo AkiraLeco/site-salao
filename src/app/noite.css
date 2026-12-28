@@ -1,0 +1,40 @@
+/* A Madeixa no estilo da casa: fundo quase preto e verde do salão. Este arquivo vem por último e manda nas cores. */
+:root {
+  color-scheme: dark;
+  --e-fundo: #0c0f0e; --e-fundo2: #141917; --e-letra: #f5f1ec; --e-apagado: #a9b5b0; --e-linha: #2b3531;
+  --e-destaque: #6fd0ac; --e-no-destaque: #06150f; --e-titulo: var(--titulo); --e-peso: 900;
+  --cena: var(--e-fundo); --po: var(--e-letra); --mel: var(--e-destaque); --rosa: #7f9b90; --esmeralda-funda: var(--e-no-destaque); --esmeralda: var(--e-destaque);
+}
+html { scroll-padding-top: 5rem; }
+body { background: var(--e-fundo); color: var(--e-letra); }
+.aviso { background: #17211d; color: var(--e-letra); }
+.rotulo + h2 { margin-top: .75rem; }
+.capa .capa-foto { width: 100%; object-position: 50% 20%; }
+
+.abertura { gap: 2rem; padding-block: 3.5rem; background: var(--e-fundo2); }
+.abertura-texto h2 { font-size: clamp(2.1rem, 8.5vw, 3.75rem); color: var(--e-letra); }
+.abertura .legenda h2 { font: 700 1.1875rem/1.25 var(--corpo); }
+.moldura { border-color: var(--e-letra); box-shadow: 0 0 0 7px rgb(111 208 172 / .18), 0 0 60px 6px rgb(111 208 172 / .22); }
+.amostras button { border-color: #51645c; }
+.botao, .resumo button, .recado .botao { border-radius: 6px; background: var(--e-destaque); color: var(--e-no-destaque); }
+
+.historia { background: var(--e-fundo); color: var(--e-letra); }
+.historia h2, .agenda h2, .duvidas h2 { color: var(--e-letra); }
+.historia .assina { color: var(--e-destaque); }
+.catalogo { background: var(--e-fundo2); }
+.servicos li, .servicos li:last-child { border-color: var(--e-linha); }
+.servicos small, .regua li { color: var(--e-apagado); }
+.resumo { background: #1f2925; color: var(--e-letra); border-top: 1px solid var(--e-linha); }
+
+.agenda { background: var(--e-fundo); color: var(--e-letra); }
+.agenda :is(.dias, .periodos) button { border-color: #52655d; border-radius: 6px; background: var(--e-fundo2); }
+.agenda :is(.dias, .periodos) button[aria-pressed="true"] { color: var(--e-no-destaque); }
+.agenda :is(.dias, .periodos) button:disabled { border-color: transparent; background: none; color: #87948e; }
+.recado blockquote { background: #17382c; color: var(--e-letra); }
+
+.duvidas { background: var(--e-fundo2); color: var(--e-letra); }
+.duvidas details { border-color: var(--e-linha); }
+.duvidas summary::after { border-color: var(--e-destaque); }
+.visita { background: #07110e; }
+@media (min-width: 960px) { .capa .capa-foto { width: 62%; -webkit-mask: linear-gradient(90deg, transparent, #000 42%); mask: linear-gradient(90deg, transparent, #000 42%); } }
+@media (min-width: 860px) { .abertura { padding-block: 5rem; align-items: center; } .abertura { grid-template-rows: auto; } }
