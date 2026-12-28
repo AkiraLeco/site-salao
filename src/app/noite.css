@@ -38,3 +38,10 @@ body { background: var(--e-fundo); color: var(--e-letra); }
 .visita { background: #07110e; }
 @media (min-width: 960px) { .capa .capa-foto { width: 62%; -webkit-mask: linear-gradient(90deg, transparent, #000 42%); mask: linear-gradient(90deg, transparent, #000 42%); } }
 @media (min-width: 860px) { :root { --borda: max(var(--lado), calc((100% - 76rem) / 2)); } .abertura { padding-block: 5rem; align-items: center; } .abertura { grid-template-rows: auto; } }
+
+/* A fonte emenda "sp" e "st" com um laço que atrapalha a leitura. */
+h1, h2, .cima-marca, .assina { font-variant-ligatures: none; }
+
+.rodape { padding: 1.5rem var(--lado); border-top: 1px solid rgb(255 255 255 / .14); font-size: .9375rem; }
+.rodape p { margin: 0; }
+.rodape a { display: inline-flex; align-items: center; min-height: 44px; color: var(--e-destaque, #70d2ae); text-underline-offset: 4px; }

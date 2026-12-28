@@ -2,7 +2,7 @@
 
 Site de um salão de beleza **fictício**, criado para demonstração. Não recebe agendamentos, e as fotos foram feitas com IA.
 
-**Ver online:** https://madeixa-nine.vercel.app
+**No ar:** https://madeixa-nine.vercel.app
 
 ## O que ele faz
 

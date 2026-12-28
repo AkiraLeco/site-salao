@@ -110,6 +110,12 @@ export default function Pagina() {
           </div>
         </section>
       </main>
+
+      <footer className="rodape">
+        <p>
+          Site criado por <a href="https://leandroakira.netlify.app">Leandro Akira</a>
+        </p>
+      </footer>
     </>
   );
 }
