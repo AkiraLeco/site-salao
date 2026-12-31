@@ -18,7 +18,7 @@ export default function Pagina() {
       />
 
       <header className="capa" id="inicio">
-        <Image className="capa-foto" src="/fotos/mechas.webp" alt="" width={640} height={640} sizes="(max-width: 959px) 100vw, 60vw" loading="eager" />
+        <Image className="capa-foto" src="/fotos/capa.webp" alt="" width={1024} height={1536} sizes="(max-width: 959px) 100vw, 55vw" loading="eager" />
         <div className="capa-texto">
           <h1 className="capa-titulo">
             Corte, cor e mechas <span>em {salao.cidade}</span>
