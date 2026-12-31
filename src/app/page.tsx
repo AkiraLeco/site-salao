@@ -20,20 +20,14 @@ export default function Pagina() {
       <header className="capa" id="inicio">
         <Image className="capa-foto" src="/fotos/mechas.webp" alt="" width={640} height={640} sizes="(max-width: 959px) 100vw, 60vw" loading="eager" />
         <div className="capa-texto">
-          <p className="rotulo">Salão em {salao.cidade}</p>
           <h1 className="capa-titulo">
-            {profissional.titulo[0]} <span>{profissional.titulo[1]}</span>
+            Corte, cor e mechas <span>em {salao.cidade}</span>
           </h1>
           <p className="capa-frase">{profissional.apresentacao}</p>
+          <p className="capa-preco">Corte <strong>R$ {servicos.find((s) => s.id === "corte")!.preco}</strong> · Escova <strong>R$ {servicos.find((s) => s.id === "escova")!.preco}</strong></p>
           <div className="capa-botoes">
             <a href="#catalogo">Agendar horário</a>
-            <a href="#trabalhos">Ver trabalhos</a>
           </div>
-          <ul className="capa-fatos">
-            <li><strong>{servicos.length} serviços</strong><span>com preço e tempo</span></li>
-            <li><strong>Uma cadeira</strong><span>só você no salão</span></li>
-            <li><strong>Ter a sáb</strong><span>a partir das 9 h</span></li>
-          </ul>
         </div>
       </header>
 

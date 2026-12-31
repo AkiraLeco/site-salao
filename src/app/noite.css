@@ -45,3 +45,13 @@ h1, h2, .cima-marca, .assina { font-variant-ligatures: none; }
 .rodape { padding: 1.5rem var(--lado); border-top: 1px solid rgb(255 255 255 / .14); font-size: .9375rem; }
 .rodape p { margin: 0; }
 .rodape a { display: inline-flex; align-items: center; min-height: 44px; color: var(--e-destaque, #70d2ae); text-underline-offset: 4px; }
+
+/* Proposta dos 10 pontos: cor da marca no topo e na capa, título maior, um botão. */
+.cima, .capa { --e-fundo: #0f5444; --e-letra: #fffaf2; --e-apagado: #f1e6dc; --e-linha: #2f7a67; --e-destaque: #ffd9a0; --e-no-destaque: #1d1204; }
+.capa .capa-titulo { font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1.02; }
+.capa .capa-frase { color: var(--e-letra); }
+.capa-preco { margin: 1.25rem 0 0; font-size: 1.125rem; }
+.capa-preco strong { color: var(--e-destaque); white-space: nowrap; }
+
+/* O resto do site usa o mesmo destaque da capa. */
+:root { --e-destaque: #ffd9a0; --e-no-destaque: #1d1204; }
